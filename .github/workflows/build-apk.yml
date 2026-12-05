@@ -24,11 +24,15 @@ jobs:
       - name: Extract project
         run: |
           unzip -q OvertimeLedgerAndroid_Project.zip -d project
-          GRADLE_FILE=$(find project -name gradlew -type f | head -n 1)
+          GRADLE_FILE=$(find project -type f -name gradlew | head -n 1)
+          if [ -z "$GRADLE_FILE" ]; then
+            echo "gradlew not found"
+            exit 1
+          fi
           PROJECT_DIR=$(dirname "$GRADLE_FILE")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
-     - name: Build APK
+      - name: Build APK
         run: |
           cd "$PROJECT_DIR"
           chmod +x gradlew
@@ -38,4 +42,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Overtime-App-APK
-          path: project/**/build/outputs/apk/debug/*.apk
+          path: project/**/build/outputs/apk/debug/*.apkl
