@@ -28,7 +28,7 @@ jobs:
           PROJECT_DIR=$(dirname "$GRADLE_FILE")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
-      - name: Build APK
+     - name: Build APK
         run: |
           cd "$PROJECT_DIR"
           chmod +x gradlew
