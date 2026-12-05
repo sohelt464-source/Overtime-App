@@ -2,98 +2,84 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>আমার ওভারটাইম হিসাব</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ওভারটাইম হিসাব</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#edf2f7;color:#243044;font-family:Arial,sans-serif}
-header{background:#087b59;color:white;padding:22px 15px;text-align:center}
-header h2{margin:0 0 6px}
-nav{display:flex;gap:6px;padding:10px;background:white;position:sticky;top:0;z-index:5}
-nav button{flex:1;padding:11px 4px;border:0;border-radius:8px;background:#e5eee9;color:#087b59;font-weight:bold}
-nav button.active{background:#087b59;color:white}
-main{padding:12px;max-width:650px;margin:auto}
-.card{background:white;padding:15px;margin-bottom:13px;border-radius:13px;box-shadow:0 2px 8px #0000000b}
-h3{margin:0 0 13px;color:#087b59}
-label{display:block;font-weight:bold;font-size:14px;margin-top:12px}
-input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #d5dce5;border-radius:8px;font-size:16px;background:white}
-button.action{width:100%;padding:13px;border:0;border-radius:8px;background:#087b59;color:white;font-size:16px;font-weight:bold;margin-top:12px}
-button.secondary{background:#e7f1ec;color:#087b59}
-button.danger{background:#c0392b;color:white}
-button.small{width:auto;padding:7px 10px;margin:3px;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#e9f5ef;border-radius:10px;padding:13px}
-.stat small{display:block;color:#557365}
-.stat b{font-size:21px;color:#087b59;display:block;margin-top:6px}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
-td,th{padding:9px;border-bottom:1px solid #e5e9ed;text-align:center}
-th{background:#e9f5ef}
-.scroll{overflow-x:auto}
+body{margin:0;background:#edf3ef;color:#18352a;font-family:Arial,sans-serif}
+header{background:#087b48;color:white;padding:20px 15px;text-align:center}
+header h2{margin:0 0 7px}
+header p{margin:0;font-size:14px}
+nav{display:flex;gap:5px;padding:9px;background:white;position:sticky;top:0;z-index:2}
+nav button{flex:1;padding:11px 3px;border:0;border-radius:8px;background:#e5eee8;color:#17452f;font-size:13px}
+nav button.active{background:#087b48;color:white}
+main{padding:12px;max-width:850px;margin:auto}
+.card{background:white;border-radius:13px;padding:14px;margin-bottom:13px;box-shadow:0 2px 8px #0000000b}
+h3{margin:3px 0 13px;color:#087b48}
+label{display:block;font-size:14px;margin:10px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd9d0;border-radius:8px;font-size:16px;background:white;color:#18352a}
+button{cursor:pointer}
+.action{border:0;background:#087b48;color:white;padding:11px 15px;border-radius:8px;margin:5px 3px 3px 0;font-size:14px}
+.danger{background:#bd3b3b}
+.secondary{background:#526b5d}
+.small{font-size:12px;color:#687a70}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{background:#eaf5ee;padding:13px;border-radius:10px}
+.stat b{display:block;font-size:20px;color:#087b48;margin-top:7px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{border:1px solid #dce6df;padding:8px;text-align:center;font-size:13px}
+th{background:#eaf5ee}
+td input{min-width:105px;padding:7px;font-size:14px}
+.daydate{min-width:105px;line-height:1.7}
 .hidden{display:none!important}
-.note{font-size:13px;color:#687687;line-height:1.6}
+.notice{background:#fff7dc;padding:10px;border-radius:8px;font-size:13px;line-height:1.7}
+footer{text-align:center;color:#77877d;font-size:12px;padding:18px}
 </style>
 </head>
 <body>
+
 <header>
-<h2>🕒 আমার ওভারটাইম হিসাব</h2>
-<div>সহজে ডিউটি ও মাসিক আয়ের হিসাব</div>
+<h2>🕒 ওভারটাইম হিসাব</h2>
+<p>প্রতিদিনের কাজ ও অতিরিক্ত সময়ের হিসাব</p>
 </header>
 
 <nav>
-<button class="active" onclick="tab('home',this)">হিসাব</button>
-<button onclick="tab('report',this)">রিপোর্ট</button>
-<button onclick="tab('settings',this)">সেটিংস</button>
-<button onclick="tab('backup',this)">ব্যাকআপ</button>
+<button class="active" data-tab="home">হিসাব</button>
+<button data-tab="report">রিপোর্ট</button>
+<button data-tab="settings">সেটিংস</button>
+<button data-tab="backup">ব্যাকআপ</button>
 </nav>
 
 <main>
 <section id="home">
 <div class="card">
-<h3>📋 দৈনিক ডিউটির তথ্য</h3>
-<label>তারিখ</label>
-<input type="date" id="date">
-
-<div class="grid">
-<div>
-<label>ডিউটি শুরু</label>
-<input type="time" id="start" value="08:00">
-</div>
-<div>
-<label>ডিউটি শেষ</label>
-<input type="time" id="end" value="17:00">
-</div>
-</div>
-
-<label>প্রতি ঘণ্টার ওভারটাইম টাকা (৳)</label>
-<input type="number" id="rate" min="0" value="96">
-
-<button class="action" onclick="saveEntry()">হিসাব যোগ করুন</button>
-<button class="action secondary hidden" id="cancelEdit" onclick="cancelEdit()">এডিট বাতিল</button>
-<p class="note">সেটিংসে নির্ধারিত ওভারটাইম শুরুর সময়ের পর থেকে অতিরিক্ত সময় গণনা হবে।</p>
-</div>
-
-<div class="card">
-<h3>📊 আজকের হিসাব</h3>
-<div class="grid">
-<div class="stat"><small>ওভারটাইম</small><b id="todayHours">০ ঘণ্টা</b></div>
-<div class="stat"><small>মোট টাকা</small><b id="todayMoney">৳০</b></div>
+<h3>📅 ৩০ দিনের হিসাব</h3>
+<label>হিসাব শুরুর তারিখ</label>
+<input type="date" id="startDate">
+<p class="small">তারিখ পরিবর্তন করলে নতুন ৩০ দিনের তালিকা দেখাবে।</p>
+<div class="stats">
+<div class="stat">মোট ওভারটাইম<b id="totalHours">০ ঘণ্টা</b></div>
+<div class="stat">মোট টাকা<b id="totalMoney">৳০</b></div>
 </div>
 </div>
 
 <div class="card">
-<h3>💰 এই মাসের মোট</h3>
-<div class="grid">
-<div class="stat"><small>মোট ওভারটাইম</small><b id="monthHours">০ ঘণ্টা</b></div>
-<div class="stat"><small>মোট আয়</small><b id="monthMoney">৳০</b></div>
-</div>
-</div>
-
-<div class="card">
-<h3>📝 সাম্প্রতিক হিসাব</h3>
-<div class="scroll">
+<h3>📝 প্রতিদিনের কাজের তালিকা</h3>
+<div class="notice">সাধারণ ডিউটি সকাল ৮টা থেকে বিকেল ৫টা। বিকেল ৫টার পরের কাজ ওভারটাইম হিসেবে গণনা হবে। শুরু ও শেষের সময় দুটোই দিতে হবে।</div>
+<div class="tablewrap" style="margin-top:12px">
 <table>
-<thead><tr><th>তারিখ</th><th>সময়</th><th>টাকা</th><th>কাজ</th></tr></thead>
-<tbody id="recent"></tbody>
+<thead>
+<tr>
+<th>তারিখ ও বার</th>
+<th>কাজ শুরু</th>
+<th>কাজ শেষ</th>
+<th>ওভারটাইম</th>
+<th>টাকা</th>
+<th>মুছুন</th>
+</tr>
+</thead>
+<tbody id="dailyRows"></tbody>
 </table>
 </div>
 </div>
@@ -101,21 +87,14 @@ th{background:#e9f5ef}
 
 <section id="report" class="hidden">
 <div class="card">
-<h3>📅 মাসিক রিপোর্ট</h3>
-<label>মাস নির্বাচন</label>
-<input type="month" id="month" onchange="render()">
-<div class="grid" style="margin-top:12px">
-<div class="stat"><small>মোট ঘণ্টা</small><b id="reportHours">০</b></div>
-<div class="stat"><small>মোট টাকা</small><b id="reportMoney">৳০</b></div>
-</div>
-</div>
-<div class="card">
-<h3>সব দিনের হিসাব</h3>
-<div class="scroll">
-<table>
-<thead><tr><th>তারিখ</th><th>বার</th><th>সময়</th><th>রেট</th><th>টাকা</th><th>কাজ</th></tr></thead>
-<tbody id="records"></tbody>
-</table>
+<h3>📊 মাসিক রিপোর্ট</h3>
+<label>রিপোর্টের মাস</label>
+<input type="month" id="reportMonth">
+<div class="stats" style="margin-top:13px">
+<div class="stat">মোট কাজের দিন<b id="workDays">০</b></div>
+<div class="stat">ওভারটাইম দিন<b id="otDays">০</b></div>
+<div class="stat">মোট ঘণ্টা<b id="reportHours">০</b></div>
+<div class="stat">মোট টাকা<b id="reportMoney">৳০</b></div>
 </div>
 </div>
 </section>
@@ -124,207 +103,252 @@ th{background:#e9f5ef}
 <div class="card">
 <h3>⚙️ অ্যাপের সেটিংস</h3>
 <label>সাধারণ ডিউটি শুরুর সময়</label>
-<input type="time" id="generalStart" value="08:00">
+<input type="time" id="dutyStart">
 <label>সাধারণ ডিউটি শেষের সময়</label>
-<input type="time" id="generalEnd" value="17:00">
-<label>ওভারটাইম শুরু হওয়ার সময়</label>
-<input type="time" id="otStart" value="17:00">
-<label>ডিফল্ট প্রতি ঘণ্টার টাকা (৳)</label>
-<input type="number" id="defaultRate" value="96" min="0">
-<button class="action" onclick="saveSettings()">সেটিংস সেভ করুন</button>
-<p class="note">নতুন হিসাবের জন্য এই নিয়ম ব্যবহার হবে। আগের হিসাবের রেট ও টাকা অপরিবর্তিত থাকবে।</p>
+<input type="time" id="dutyEnd">
+<label>প্রতি ঘণ্টার ওভারটাইম টাকা</label>
+<input type="number" id="hourRate" min="0" step="0.01" placeholder="যেমন: ১০০">
+<button class="action" id="saveSettings">সেটিংস সেভ করুন</button>
+<p class="small">সময় ও ঘণ্টাপ্রতি টাকা নিজের প্রয়োজন অনুযায়ী পরিবর্তন করতে পারবে।</p>
 </div>
 </section>
 
 <section id="backup" class="hidden">
 <div class="card">
-<h3>💾 ডেটা ব্যাকআপ</h3>
-<p class="note">ফোন পরিবর্তন করলে বা অ্যাপের ডেটা হারালে ব্যাকআপ থেকে হিসাব ফিরিয়ে আনতে পারবে।</p>
-<button class="action" onclick="backupJSON()">JSON ব্যাকআপ ডাউনলোড</button>
-<button class="action secondary" onclick="downloadCSV()">CSV রিপোর্ট ডাউনলোড</button>
-<label>ব্যাকআপ ফাইল থেকে হিসাব ফিরিয়ে আনুন</label>
-<input type="file" id="restoreFile" accept=".json,application/json">
-<button class="action" onclick="restoreJSON()">ব্যাকআপ ফিরিয়ে আনুন</button>
+<h3>💾 তথ্য সংরক্ষণ</h3>
+<p>তোমার হিসাব JSON ফাইলে সংরক্ষণ করতে পারবে। পরে সেই ফাইল দিয়ে আবার তথ্য ফিরিয়ে আনতে পারবে।</p>
+<button class="action" id="exportJson">JSON ব্যাকআপ ডাউনলোড</button>
+<button class="action secondary" id="exportCsv">CSV হিসাব ডাউনলোড</button>
+<label>আগের JSON ব্যাকআপ ফিরিয়ে আনুন</label>
+<input type="file" id="importFile" accept=".json,application/json">
+<button class="action" id="importJson">ব্যাকআপ ফিরিয়ে আনুন</button>
+</div>
+<div class="card">
+<h3>⚠️ সতর্কতা</h3>
+<p>অ্যাপের তথ্য ফোনে সেভ থাকে। অ্যাপ আনইনস্টল করলে তথ্য হারাতে পারে। তাই নিয়মিত ব্যাকআপ রাখবে।</p>
 </div>
 </section>
 </main>
 
-<script>
-const $=id=>document.getElementById(id);
-const days=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
-const bn=n=>Number(n).toLocaleString('bn-BD',{maximumFractionDigits:2});
-const today=()=>{
- let d=new Date();
- return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-};
-let entries=JSON.parse(localStorage.getItem('otEntries')||'[]');
-let settings=JSON.parse(localStorage.getItem('otSettings')||'null')||{
- generalStart:'08:00',generalEnd:'17:00',otStart:'17:00',defaultRate:96
-};
-let editing=null;
+<footer>ওভারটাইম হিসাব অ্যাপ • বাংলা সংস্করণ</footer>
 
-function tab(id,btn){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- $(id).classList.remove('hidden');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
- render();
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const KEY='sohel_overtime_new_v1';
+const SETTINGS='sohel_overtime_settings_v1';
+const days=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+let records={};
+let config={};
+
+try{records=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+try{config=JSON.parse(localStorage.getItem(SETTINGS)||'{}')}catch(e){}
+
+const pad=n=>String(n).padStart(2,'0');
+const bangla=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const today=new Date();
+const dateString=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+
+$('startDate').value=config.startDate||dateString(today);
+$('dutyStart').value=config.dutyStart||'08:00';
+$('dutyEnd').value=config.dutyEnd||'17:00';
+$('hourRate').value=config.rate??'';
+$('reportMonth').value=(config.startDate||dateString(today)).slice(0,7);
+
+function saveRecords(){
+ localStorage.setItem(KEY,JSON.stringify(records));
 }
-function timeMinutes(t){
- let a=t.split(':').map(Number);
- return a[0]*60+a[1];
-}
-function duration(start,end,threshold){
- let s=timeMinutes(start),e=timeMinutes(end),o=timeMinutes(threshold);
- if(e<=s)e+=1440;
- if(o<s)o+=1440;
- return Math.max(0,e-Math.max(s,o))/60;
-}
-function saveSettings(){
- settings={
- generalStart:$('generalStart').value,
- generalEnd:$('generalEnd').value,
- otStart:$('otStart').value,
- defaultRate:Number($('defaultRate').value)
+function saveConfig(){
+ config={
+  startDate:$('startDate').value,
+  dutyStart:$('dutyStart').value||'08:00',
+  dutyEnd:$('dutyEnd').value||'17:00',
+  rate:$('hourRate').value
  };
- if(!settings.generalStart||!settings.generalEnd||!settings.otStart||settings.defaultRate<0){
- alert('সঠিক তথ্য দিন');return;
+ localStorage.setItem(SETTINGS,JSON.stringify(config));
+}
+function minutes(t){
+ if(!t)return null;
+ const p=t.split(':').map(Number);
+ return p[0]*60+p[1];
+}
+function overtime(start,end){
+ const s=minutes(start),e=minutes(end),cut=minutes($('dutyEnd').value||'17:00');
+ if(s===null||e===null)return 0;
+ let finish=e;
+ if(finish<=s)finish+=1440;
+ return Math.max(0,finish-Math.max(s,cut));
+}
+function dateFromKey(key){
+ return new Date(key+'T12:00:00');
+}
+function get30Dates(){
+ const base=dateFromKey($('startDate').value);
+ let result=[];
+ for(let i=0;i<30;i++){
+  let d=new Date(base);
+  d.setDate(base.getDate()+i);
+  result.push(dateString(d));
  }
- localStorage.setItem('otSettings',JSON.stringify(settings));
- $('rate').value=settings.defaultRate;
- alert('সেটিংস সেভ হয়েছে');
+ return result;
 }
-function loadSettings(){
- $('generalStart').value=settings.generalStart;
- $('generalEnd').value=settings.generalEnd;
- $('otStart').value=settings.otStart;
- $('defaultRate').value=settings.defaultRate;
+function moneyFor(item){
+ return overtime(item.start,item.end)/60*(Number($('hourRate').value)||0);
 }
-function saveEntry(){
- let date=$('date').value,start=$('start').value,end=$('end').value,rate=Number($('rate').value);
- if(!date||!start||!end||rate<0||$('rate').value===''){
- alert('সব তথ্য সঠিকভাবে পূরণ করুন');return;
- }
- let ot=duration(start,end,settings.otStart);
- let item={date,start,end,rate,ot,money:ot*rate};
- if(editing!==null){
- entries[editing]=item;
- editing=null;
- $('cancelEdit').classList.add('hidden');
- }else{
- if(entries.some(x=>x.date===date)){
- alert('এই তারিখের হিসাব আগে আছে। পুরোনো হিসাব এডিট করুন।');return;
- }
- entries.push(item);
- }
- saveData();
- $('start').value=settings.generalStart;
- $('end').value=settings.generalEnd;
- $('rate').value=settings.defaultRate;
- render();
- alert('হিসাব সেভ হয়েছে');
-}
-function editEntry(i){
- let x=entries[i];
- $('date').value=x.date;
- $('start').value=x.start;
- $('end').value=x.end;
- $('rate').value=x.rate;
- editing=i;
- $('cancelEdit').classList.remove('hidden');
- tab('home',document.querySelector('nav button'));
- window.scrollTo(0,0);
-}
-function cancelEdit(){
- editing=null;
- $('cancelEdit').classList.add('hidden');
- $('date').value=today();
- $('start').value=settings.generalStart;
- $('end').value=settings.generalEnd;
- $('rate').value=settings.defaultRate;
-}
-function deleteEntry(i){
- if(confirm('এই দিনের হিসাব মুছে ফেলবেন?')){
- entries.splice(i,1);
- saveData();
- render();
- }
-}
-function saveData(){localStorage.setItem('otEntries',JSON.stringify(entries))}
 function render(){
- let date=$('date').value||today();
- let month=$('month').value||today().slice(0,7);
- let todayItem=entries.find(x=>x.date===date);
- $('todayHours').textContent=bn(todayItem?todayItem.ot:0)+' ঘণ্টা';
- $('todayMoney').textContent='৳'+bn(todayItem?todayItem.money:0);
- let list=entries.filter(x=>x.date.startsWith(month));
- let total=list.reduce((a,x)=>a+x.ot,0);
- let money=list.reduce((a,x)=>a+x.money,0);
- $('monthHours').textContent=bn(total)+' ঘণ্টা';
- $('monthMoney').textContent='৳'+bn(money);
- $('reportHours').textContent=bn(total)+' ঘণ্টা';
- $('reportMoney').textContent='৳'+bn(money);
- let sorted=[...entries].sort((a,b)=>b.date.localeCompare(a.date));
- $('recent').innerHTML=sorted.slice(0,5).map(x=>{
- let i=entries.indexOf(x);
- return `<tr><td>${x.date}</td><td>${bn(x.ot)} ঘ.</td><td>৳${bn(x.money)}</td><td><button class="small secondary" onclick="editEntry(${i})">এডিট</button><button class="small danger" onclick="deleteEntry(${i})">মুছুন</button></td></tr>`;
- }).join('')||'<tr><td colspan="4">এখনো কোনো হিসাব নেই</td></tr>';
- $('records').innerHTML=sorted.filter(x=>x.date.startsWith(month)).map(x=>{
- let i=entries.indexOf(x);
- let d=new Date(x.date+'T12:00:00');
- return `<tr><td>${x.date}</td><td>${days[d.getDay()]}</td><td>${bn(x.ot)} ঘ.</td><td>৳${bn(x.rate)}</td><td>৳${bn(x.money)}</td><td><button class="small secondary" onclick="editEntry(${i})">এডিট</button><button class="small danger" onclick="deleteEntry(${i})">মুছুন</button></td></tr>`;
- }).join('')||'<tr><td colspan="6">এই মাসে কোনো হিসাব নেই</td></tr>';
+ const body=$('dailyRows');
+ body.innerHTML='';
+ let totalMin=0,totalMoney=0;
+ get30Dates().forEach(key=>{
+  const d=dateFromKey(key);
+  const item=records[key]||{start:'',end:''};
+  const mins=overtime(item.start,item.end);
+  const money=moneyFor(item);
+  totalMin+=mins;
+  totalMoney+=money;
+
+  const tr=document.createElement('tr');
+  const date=document.createElement('td');
+  date.className='daydate';
+  date.textContent=bangla(key)+'\n'+days[d.getDay()];
+
+  const startTd=document.createElement('td');
+  const start=document.createElement('input');
+  start.type='time';
+  start.value=item.start||'';
+  start.setAttribute('aria-label','কাজ শুরুর সময়');
+  startTd.appendChild(start);
+
+  const endTd=document.createElement('td');
+  const end=document.createElement('input');
+  end.type='time';
+  end.value=item.end||'';
+  end.setAttribute('aria-label','কাজ শেষের সময়');
+  endTd.appendChild(end);
+
+  const ot=document.createElement('td');
+  ot.textContent=mins?bangla((mins/60).toFixed(2))+' ঘণ্টা':'—';
+
+  const cash=document.createElement('td');
+  cash.textContent=mins?'৳'+bangla(money.toFixed(2)):'—';
+
+  const delTd=document.createElement('td');
+  const del=document.createElement('button');
+  del.className='action danger';
+  del.textContent='মুছুন';
+  del.addEventListener('click',()=>{
+   if(confirm('এই দিনের হিসাব মুছে ফেলবেন?')){
+    delete records[key];
+    saveRecords();
+    render();
+   }
+  });
+  delTd.appendChild(del);
+
+  function update(){
+   records[key]={start:start.value,end:end.value};
+   saveRecords();
+   render();
+  }
+  start.addEventListener('change',update);
+  end.addEventListener('change',update);
+
+  tr.append(date,startTd,endTd,ot,cash,delTd);
+  body.appendChild(tr);
+ });
+ $('totalHours').textContent=bangla((totalMin/60).toFixed(2))+' ঘণ্টা';
+ $('totalMoney').textContent='৳'+bangla(totalMoney.toFixed(2));
+ renderReport();
 }
-function downloadFile(content,name,type){
- let blob=new Blob([content],{type});
- let url=URL.createObjectURL(blob);
- let a=document.createElement('a');
+function renderReport(){
+ const month=$('reportMonth').value;
+ let work=0,otdays=0,total=0,money=0;
+ Object.keys(records).forEach(key=>{
+  if(key.slice(0,7)!==month)return;
+  const item=records[key];
+  if(item.start&&item.end)work++;
+  const m=overtime(item.start,item.end);
+  if(m>0)otdays++;
+  total+=m;
+  money+=moneyFor(item);
+ });
+ $('workDays').textContent=bangla(work)+' দিন';
+ $('otDays').textContent=bangla(otdays)+' দিন';
+ $('reportHours').textContent=bangla((total/60).toFixed(2))+' ঘণ্টা';
+ $('reportMoney').textContent='৳'+bangla(money.toFixed(2));
+}
+document.querySelectorAll('nav button').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  $(btn.dataset.tab).classList.remove('hidden');
+  if(btn.dataset.tab==='report')renderReport();
+ });
+});
+$('startDate').addEventListener('change',()=>{
+ saveConfig();render();
+});
+$('reportMonth').addEventListener('change',renderReport);
+$('saveSettings').addEventListener('click',()=>{
+ saveConfig();render();
+ alert('সেটিংস সেভ হয়েছে');
+});
+$('hourRate').addEventListener('change',()=>{
+ saveConfig();render();
+});
+$('dutyEnd').addEventListener('change',()=>{
+ saveConfig();render();
+});
+$('dutyStart').addEventListener('change',saveConfig);
+
+function download(name,content,type){
+ const blob=new Blob([content],{type:type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
  a.href=url;a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function backupJSON(){
- downloadFile(JSON.stringify({entries,settings},null,2),'overtime-backup.json','application/json');
-}
-function downloadCSV(){
- let rows=[['তারিখ','বার','শুরু','শেষ','ওভারটাইম ঘণ্টা','প্রতি ঘণ্টার টাকা','মোট টাকা']];
- entries.forEach(x=>{
- let d=new Date(x.date+'T12:00:00');
- rows.push([x.date,days[d.getDay()],x.start,x.end,x.ot,x.rate,x.money]);
- });
- let csv='\uFEFF'+rows.map(r=>r.join(',')).join('\n');
- downloadFile(csv,'overtime-report.csv','text/csv;charset=utf-8');
-}
-function restoreJSON(){
- let file=$('restoreFile').files[0];
- if(!file){alert('আগে ব্যাকআপ ফাইল নির্বাচন করুন');return}
- let reader=new FileReader();
+$('exportJson').addEventListener('click',()=>{
+ const backup={records:records,config:config};
+ download('overtime-backup.json',JSON.stringify(backup,null,2),'application/json');
+});
+$('importJson').addEventListener('click',()=>{
+ const file=$('importFile').files[0];
+ if(!file){alert('আগে JSON ব্যাকআপ ফাইল নির্বাচন করুন');return;}
+ const reader=new FileReader();
  reader.onload=()=>{
- try{
- let obj=JSON.parse(reader.result);
- if(!Array.isArray(obj.entries)||!obj.settings)throw Error();
- if(!confirm('বর্তমান হিসাবের সঙ্গে ব্যাকআপের হিসাব যোগ হবে। চালিয়ে যাবেন?'))return;
- let merged=[...entries];
- obj.entries.forEach(x=>{
- let i=merged.findIndex(y=>y.date===x.date);
- if(i>=0)merged[i]=x;else merged.push(x);
- });
- entries=merged;
- settings=obj.settings;
- saveData();
- localStorage.setItem('otSettings',JSON.stringify(settings));
- loadSettings();render();
- alert('ব্যাকআপ ফিরিয়ে আনা হয়েছে');
- }catch(e){alert('ব্যাকআপ ফাইল সঠিক নয়')}
+  try{
+   const obj=JSON.parse(reader.result);
+   if(!obj.records||typeof obj.records!=='object')throw Error();
+   if(!confirm('বর্তমান তথ্যের সঙ্গে ব্যাকআপের তথ্য প্রতিস্থাপন করবেন?'))return;
+   records=obj.records;
+   config=obj.config||{};
+   saveRecords();
+   localStorage.setItem(SETTINGS,JSON.stringify(config));
+   $('startDate').value=config.startDate||dateString(today);
+   $('dutyStart').value=config.dutyStart||'08:00';
+   $('dutyEnd').value=config.dutyEnd||'17:00';
+   $('hourRate').value=config.rate??'';
+   render();
+   alert('ব্যাকআপ ফিরিয়ে আনা হয়েছে');
+  }catch(e){alert('সঠিক JSON ব্যাকআপ ফাইল দিন');}
  };
  reader.readAsText(file);
-}
-$('date').value=today();
-$('month').value=today().slice(0,7);
-loadSettings();
-$('start').value=settings.generalStart;
-$('end').value=settings.generalEnd;
-$('rate').value=settings.defaultRate;
+});
+$('exportCsv').addEventListener('click',()=>{
+ const rows=[['তারিখ','বার','কাজ শুরু','কাজ শেষ','ওভারটাইম মিনিট','ওভারটাইম ঘণ্টা','টাকা']];
+ Object.keys(records).sort().forEach(key=>{
+  const item=records[key];
+  const d=dateFromKey(key);
+  const m=overtime(item.start,item.end);
+  rows.push([key,days[d.getDay()],item.start||'',item.end||'',m,(m/60).toFixed(2),moneyFor(item).toFixed(2)]);
+ });
+ const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ download('overtime-report.csv',csv,'text/csv;charset=utf-8');
+});
 render();
+})();
 </script>
 </body>
- </html>
+</html>
