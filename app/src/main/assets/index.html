@@ -1,341 +1,173 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>আমার ওভারটাইম হিসাব</title>
+<meta name="theme-color" content="#166534">
+<title>ওভারটাইম হিসাব</title>
 <style>
+:root{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#17211b;background:#f4f7f4}
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f1f5f9;color:#172033;margin:0;padding:12px}
-body.dark{background:#172033;color:white}
-h2{text-align:center;color:#087a45}
-.card{background:white;color:#172033;padding:14px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
-.dark .card{background:#263449;color:white}
-label{display:block;margin-top:10px;font-weight:bold}
-input,select{width:100%;padding:11px;margin-top:5px;border:1px solid #bbb;border-radius:8px;font-size:16px}
-button{padding:11px;border:0;border-radius:8px;background:#087a45;color:white;font-size:14px;margin:5px 2px}
-.delete{background:#c62828}.edit{background:#1769aa}
-.item{border-bottom:1px solid #bbb;padding:12px 0}
-.small{font-size:14px;opacity:.8}
-.total{font-size:20px;color:#087a45;font-weight:bold}
-.tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
-.tabs button{flex:1}
-.hidden{display:none}
+body{margin:0;padding:14px}
+header{background:#166534;color:white;padding:18px;border-radius:16px;margin-bottom:14px}
+h1{font-size:23px;margin:0 0 6px}
+.sub{font-size:14px;opacity:.9}
+.panel,.day{background:white;border:1px solid #dce5dd;border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:14px;color:#526158;margin:8px 0 5px}
+input{font:inherit;padding:10px;border:1px solid #cbd5ce;border-radius:9px;background:white;width:100%;min-height:44px}
+input[type=month]{max-width:100%}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dayhead strong{font-size:16px}
+.pill{background:#e8f3e9;color:#166534;border-radius:20px;padding:5px 10px;font-size:13px}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result{display:flex;justify-content:space-between;gap:8px;padding-top:10px;margin-top:10px;border-top:1px solid #edf0ed}
+.result b{color:#166534}
+.summary{background:#e8f3e9;border:1px solid #c9e2ce;border-radius:14px;padding:16px;margin:14px 0}
+.total{font-size:24px;font-weight:750;color:#166534;margin:4px 0}
+button{border:0;border-radius:10px;padding:12px 14px;font:inherit;font-weight:650;background:#166534;color:white;width:100%;margin-top:8px}
+button.secondary{background:#e7eee8;color:#174b2b}
+.note{font-size:12px;color:#647168;line-height:1.5}
+@media(max-width:380px){.settings{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<header>
+  <h1>🕒 ওভারটাইম হিসাব</h1>
+  <div class="sub">সাধারণ ডিউটি: সকাল ৮টা–বিকেল ৫টা | এরপরের সময় ওভারটাইম</div>
+</header>
 
-<h2 id="heading">🕒 আমার ওভারটাইম হিসাব</h2>
-
-<div class="tabs">
-<button onclick="showTab('account')">হিসাব</button>
-<button onclick="showTab('report')">রিপোর্ট</button>
-<button onclick="showTab('settings')">সেটিংস</button>
-<button onclick="showTab('backup')">ব্যাকআপ</button>
-</div>
-
-<section id="account">
-<div class="card">
-<h3>📝 দৈনিক কাজের হিসাব</h3>
-<label>তারিখ</label>
-<input type="date" id="date">
-<label>কাজ শুরু</label>
-<input type="time" id="start" value="08:00">
-<label>কাজ শেষ</label>
-<input type="time" id="end" value="17:00">
-<input type="hidden" id="editId">
-<button onclick="saveEntry()">হিসাব সেভ করো</button>
-<button onclick="clearForm()" class="edit">নতুন হিসাব</button>
-</div>
-
-<div class="card">
-<h3>📅 ৩০ দিনের হিসাবের তালিকা</h3>
-<div id="list"></div>
-</div>
+<section class="panel">
+  <div class="settings">
+    <div><label for="month">মাস নির্বাচন</label><input id="month" type="month" value="2026-12"></div>
+    <div><label for="rate">প্রতি ঘণ্টা (টাকা)</label><input id="rate" type="number" min="0" step="0.01" value="93"></div>
+  </div>
+  <label for="worker">নাম (ঐচ্ছিক)</label>
+  <input id="worker" type="text" placeholder="তোমার নাম">
+  <p class="note">প্রতিদিন শুধু ডিউটি শুরু ও শেষের সময় দাও। সময় বাছাইয়ের ঘড়িতে সকাল/বিকেল/রাত অনুযায়ী সময় নির্বাচন করো।</p>
 </section>
 
-<section id="report" class="hidden">
-<div class="card">
-<h3>📊 মাসিক রিপোর্ট</h3>
-<div id="reportData"></div>
-</div>
+<div id="days"></div>
+
+<section class="summary">
+  <div>মাসের মোট ওভারটাইম</div>
+  <div class="total" id="totalHours">০ ঘণ্টা ০ মিনিট</div>
+  <div>মাসের মোট টাকা</div>
+  <div class="total" id="totalMoney">৳০.০০</div>
 </section>
 
-<section id="settings" class="hidden">
-<div class="card">
-<h3>⚙️ নিজের মতো সেটিংস</h3>
-<label>অ্যাপের নাম</label>
-<input id="appName">
-<label>আপনার নাম</label>
-<input id="worker">
-<label>কর্মস্থলের নাম</label>
-<input id="workplace">
-<label>সাধারণ ডিউটি শেষ হওয়ার সময়</label>
-<input type="time" id="otStart">
-<label>প্রতি ঘণ্টার ওভারটাইম টাকা</label>
-<input type="number" id="rate" min="0">
-<label>হিসাব শুরুর তারিখ</label>
-<input type="date" id="monthStart">
-<label>তালিকায় কত দিন দেখাবে?</label>
-<select id="periodDays">
-<option value="7">৭ দিন</option>
-<option value="15">১৫ দিন</option>
-<option value="30">৩০ দিন</option>
-<option value="31">৩১ দিন</option>
-</select>
-<label>অ্যাপের রং</label>
-<select id="theme">
-<option value="light">সাধারণ</option>
-<option value="dark">ডার্ক</option>
-</select>
-<button onclick="saveSettings()">সেটিংস সেভ করো</button>
-</div>
-</section>
-
-<section id="backup" class="hidden">
-<div class="card">
-<h3>💾 ব্যাকআপ ও ডাউনলোড</h3>
-<button onclick="backup()">ব্যাকআপ ডাউনলোড</button>
-<button onclick="exportCSV()">Excel / CSV ডাউনলোড</button>
-<label>ব্যাকআপ ফাইল নির্বাচন</label>
-<input type="file" id="restoreFile" accept=".json">
-<button onclick="restore()">ব্যাকআপ ফিরিয়ে আনো</button>
-</div>
-</section>
+<button id="copy">সম্পূর্ণ হিসাব কপি করো</button>
+<button class="secondary" id="downloadCsv">হিসাব CSV ফাইল হিসেবে ডাউনলোড</button>
+<p class="note">তথ্য এই ফোনের ব্রাউজারে স্বয়ংক্রিয়ভাবে সেভ হয়। Chrome-এর ডেটা মুছে ফেললে তথ্য হারাতে পারে। তাই মাঝে মাঝে CSV কপি/ডাউনলোড করে রাখো।</p>
 
 <script>
-const KEY='sohel_overtime_v4';
-const SET='sohel_overtime_settings_v4';
+const bnDigits = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const weekdays = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+const monthEl = document.getElementById("month");
+const rateEl = document.getElementById("rate");
+const workerEl = document.getElementById("worker");
+const daysEl = document.getElementById("days");
+let records = {};
+const storageKey = m => "overtime-ledger-v1-" + m;
 
-let entries=JSON.parse(localStorage.getItem(KEY)||'[]');
-let settings=JSON.parse(localStorage.getItem(SET)||'{}');
-
-const $=id=>document.getElementById(id);
-const bn=n=>Number(n).toLocaleString('bn-BD');
-
-function today(){
- const d=new Date();
- return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function loadMonth(){
+  const m = monthEl.value;
+  try { records = JSON.parse(localStorage.getItem(storageKey(m)) || "{}"); }
+  catch(e){ records = {}; }
+  render();
 }
-
-function showTab(tab){
- ['account','report','settings','backup'].forEach(x=>{
-  $(x).classList.toggle('hidden',x!==tab);
- });
- if(tab==='report')render();
+function save(){
+  try { localStorage.setItem(storageKey(monthEl.value), JSON.stringify(records)); }
+  catch(e){ alert("এই ব্রাউজারে সেভ করা যাচ্ছে না। CSV ডাউনলোড করে রাখো।"); }
 }
-
-function applyTheme(){
- document.body.classList.toggle('dark',$('theme').value==='dark');
+function money(n){ return "৳" + n.toFixed(2).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]); }
+function duration(mins){
+  return bnDigits(Math.floor(mins/60)) + " ঘণ্টা " + bnDigits(mins%60) + " মিনিট";
 }
-
-function loadSettings(){
- $('date').value=today();
- $('appName').value=settings.appName||'আমার ওভারটাইম হিসাব';
- $('worker').value=settings.worker||'';
- $('workplace').value=settings.workplace||'';
- $('otStart').value=settings.otStart||'17:00';
- $('rate').value=settings.rate||0;
- $('monthStart').value=settings.monthStart||today();
- $('periodDays').value=settings.periodDays||30;
- $('theme').value=settings.theme||'light';
- applyTheme();
- $('heading').textContent='🕒 '+$('appName').value;
+function overtime(end){
+  if(!end) return 0;
+  const [h,m] = end.split(":").map(Number);
+  return Math.max(0, h*60+m - 17*60);
 }
-
-function saveSettings(){
- settings={
-  appName:$('appName').value,
-  worker:$('worker').value,
-  workplace:$('workplace').value,
-  otStart:$('otStart').value||'17:00',
-  rate:Number($('rate').value)||0,
-  monthStart:$('monthStart').value||today(),
-  periodDays:Number($('periodDays').value)||30,
-  theme:$('theme').value
- };
- localStorage.setItem(SET,JSON.stringify(settings));
- applyTheme();
- $('heading').textContent='🕒 '+(settings.appName||'আমার ওভারটাইম হিসাব');
- render();
- alert('সেটিংস সেভ হয়েছে');
-}
-
-function toMinutes(t){
- if(!t)return null;
- const a=t.split(':');
- return Number(a[0])*60+Number(a[1]);
-}
-
-// শুধু নির্ধারিত সময়ের পরের কাজ ওভারটাইম
-function calc(start,end){
- const s=toMinutes(start);
- const e=toMinutes(end);
- const threshold=toMinutes($('otStart').value||'17:00');
- if(s===null||e===null||threshold===null)return 0;
- let finish=e;
- if(finish<=s)finish+=1440;
- return Math.max(0,finish-Math.max(s,threshold));
-}
-
-function showTime(m){
- return bn(Math.floor(m/60))+' ঘণ্টা '+bn(m%60)+' মিনিট';
-}
-
-function dayName(date){
- return ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][new Date(date+'T12:00:00').getDay()];
-}
-
-function saveEntry(){
- const date=$('date').value;
- const start=$('start').value;
- const end=$('end').value;
- if(!date||!start||!end){
-  alert('তারিখ ও সময় পূরণ করো');
-  return;
- }
- const id=$('editId').value;
- const item={id:id||String(Date.now()),date,start,end};
- if(id){
-  entries=entries.map(x=>x.id===id?item:x);
- }else{
-  entries=entries.filter(x=>x.date!==date);
-  entries.push(item);
- }
- localStorage.setItem(KEY,JSON.stringify(entries));
- clearForm();
- render();
- alert('হিসাব সেভ হয়েছে');
-}
-
-function clearForm(){
- $('date').value=today();
- $('start').value='08:00';
- $('end').value='17:00';
- $('editId').value='';
-}
-
-function editEntry(id){
- const x=entries.find(a=>a.id===id);
- if(!x)return;
- $('date').value=x.date;
- $('start').value=x.start;
- $('end').value=x.end;
- $('editId').value=x.id;
- showTab('account');
- window.scrollTo(0,0);
-}
-
-function deleteEntry(id){
- if(!confirm('এই দিনের হিসাব মুছে ফেলবে?'))return;
- entries=entries.filter(x=>x.id!==id);
- localStorage.setItem(KEY,JSON.stringify(entries));
- render();
-}
-
 function render(){
- const baseDate=$('monthStart').value||today();
- const base=new Date(baseDate+'T12:00:00');
- const days=Number($('periodDays').value)||30;
- const rate=Number($('rate').value)||0;
- let total=0,money=0,workDays=0,html='';
-
- for(let i=0;i<days;i++){
-  const d=new Date(base);
-  d.setDate(base.getDate()+i);
-  const date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const x=entries.find(a=>a.date===date);
-  const mins=x?calc(x.start,x.end):0;
-  const taka=mins/60*rate;
-  total+=mins;
-  money+=taka;
-  if(x)workDays++;
-
-  html+='<div class="item">';
-  html+='<b>'+bn(date.split('-').reverse().join('/'))+' — '+dayName(date)+'</b>';
-
-  if(x){
-   html+='<div class="small">কাজ শুরু: '+x.start+' | কাজ শেষ: '+x.end+'</div>';
-   html+='<div>ওভারটাইম: <b>'+showTime(mins)+'</b></div>';
-   html+='<div>টাকা: '+bn(Math.round(taka*100)/100)+' ৳</div>';
-   html+='<button class="edit" onclick="editEntry(\''+x.id+'\')">পরিবর্তন</button>';
-   html+='<button class="delete" onclick="deleteEntry(\''+x.id+'\')">মুছুন</button>';
-  }else{
-   html+='<div class="small">কোনো হিসাব দেওয়া হয়নি</div>';
-   html+='<button onclick="addDate(\''+date+'\')">হিসাব যোগ করো</button>';
+  const [year,month] = monthEl.value.split("-").map(Number);
+  if(!year || !month){ daysEl.innerHTML="মাস নির্বাচন করো।"; return; }
+  const count = new Date(year,month,0).getDate();
+  daysEl.innerHTML="";
+  let total=0;
+  for(let i=1;i<=count;i++){
+    const date = new Date(year,month-1,i);
+    const key = `${year}-${String(month).padStart(2,"0")}-${String(i).padStart(2,"0")}`;
+    const rec = records[key] || {};
+    const mins = overtime(rec.end);
+    total += mins;
+    const card = document.createElement("section");
+    card.className="day";
+    card.innerHTML = `
+      <div class="dayhead"><strong>${bnDigits(i)} তারিখ</strong><span class="pill">${weekdays[date.getDay()]}</span></div>
+      <div class="times">
+        <div><label for="start-${i}">ডিউটি শুরু</label><input id="start-${i}" type="time" value="${rec.start||""}" aria-label="ডিউটি শুরুর সময়"></div>
+        <div><label for="end-${i}">ডিউটি শেষ</label><input id="end-${i}" type="time" value="${rec.end||""}" aria-label="ডিউটি শেষের সময়"></div>
+      </div>
+      <div class="result"><span>ওভারটাইম</span><b id="ot-${i}">${duration(mins)}</b></div>
+      <div class="result"><span>ওভারটাইম টাকা</span><b id="money-${i}">${money(mins/60*(Number(rateEl.value)||0))}</b></div>`;
+    daysEl.appendChild(card);
+    ["start","end"].forEach(field=>{
+      card.querySelector(`#${field}-${i}`).addEventListener("change",e=>{
+        records[key] = {...(records[key]||{}),[field]:e.target.value};
+        save();
+        renderTotalsOnly();
+        const newMins=overtime(records[key].end);
+        card.querySelector(`#ot-${i}`).textContent=duration(newMins);
+        card.querySelector(`#money-${i}`).textContent=money(newMins/60*(Number(rateEl.value)||0));
+      });
+    });
   }
-  html+='</div>';
- }
-
- $('list').innerHTML=html;
- $('heading').textContent='🕒 '+($('appName').value||'আমার ওভারটাইম হিসাব');
-
- $('reportData').innerHTML=
- '<p>নাম: '+($('worker').value||'দেওয়া হয়নি')+'</p>'+
- '<p>কর্মস্থল: '+($('workplace').value||'দেওয়া হয়নি')+'</p>'+
- '<p>হিসাবের দিন: '+bn(days)+'</p>'+
- '<p>কাজের দিন: '+bn(workDays)+'</p>'+
- '<p>মোট ওভারটাইম: <span class="total">'+showTime(total)+'</span></p>'+
- '<p>মোট টাকা: <span class="total">'+bn(Math.round(money*100)/100)+' ৳</span></p>';
+  renderTotalsOnly();
 }
-
-function addDate(date){
- $('date').value=date;
- $('start').value='08:00';
- $('end').value='17:00';
- $('editId').value='';
- window.scrollTo(0,0);
-}
-
-function backup(){
- const data={entries,settings};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);
- a.download='overtime-backup.json';
- a.click();
- URL.revokeObjectURL(a.href);
-}
-
-function restore(){
- const f=$('restoreFile').files[0];
- if(!f){alert('আগে ব্যাকআপ ফাইল নির্বাচন করো');return;}
- const r=new FileReader();
- r.onload=()=>{
-  try{
-   const d=JSON.parse(r.result);
-   if(!Array.isArray(d.entries))throw new Error();
-   entries=d.entries;
-   settings=d.settings||{};
-   localStorage.setItem(KEY,JSON.stringify(entries));
-   localStorage.setItem(SET,JSON.stringify(settings));
-   loadSettings();
-   render();
-   alert('ব্যাকআপ ফিরিয়ে আনা হয়েছে');
-  }catch(e){
-   alert('ব্যাকআপ ফাইলটি সঠিক নয়');
+function renderTotalsOnly(){
+  const [year,month] = monthEl.value.split("-").map(Number);
+  const count = new Date(year,month,0).getDate();
+  let total=0;
+  for(let i=1;i<=count;i++){
+    const key=`${year}-${String(month).padStart(2,"0")}-${String(i).padStart(2,"0")}`;
+    total += overtime((records[key]||{}).end);
   }
- };
- r.readAsText(f);
+  document.getElementById("totalHours").textContent=duration(total);
+  document.getElementById("totalMoney").textContent=money(total/60*(Number(rateEl.value)||0));
 }
-
-function exportCSV(){
- const rows=[['তারিখ','বার','কাজ শুরু','কাজ শেষ','ওভারটাইম','মোট মিনিট','টাকা']];
- entries.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>{
-  const m=calc(x.start,x.end);
-  rows.push([x.date,dayName(x.date),x.start,x.end,showTime(m),m,m/60*(Number($('rate').value)||0)]);
- });
- const csv='\uFEFF'+rows.map(r=>r.join(',')).join('\n');
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
- const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);
- a.download='overtime-report.csv';
- a.click();
- URL.revokeObjectURL(a.href);
-}
-
-loadSettings();
-render();
+monthEl.addEventListener("change",loadMonth);
+rateEl.addEventListener("input",()=>{save();render();});
+workerEl.addEventListener("input",()=>localStorage.setItem("overtime-worker",workerEl.value));
+workerEl.value=localStorage.getItem("overtime-worker")||"";
+document.getElementById("copy").addEventListener("click",async()=>{
+  const [year,month]=monthEl.value.split("-").map(Number);
+  const count=new Date(year,month,0).getDate();
+  const lines=[`নাম: ${workerEl.value}`,`মাস: ${monthEl.value}`,`প্রতি ঘণ্টা: ${rateEl.value} টাকা`];
+  let total=0;
+  for(let i=1;i<=count;i++){
+    const date=new Date(year,month-1,i);
+    const key=`${year}-${String(month).padStart(2,"0")}-${String(i).padStart(2,"0")}`;
+    const r=records[key]||{}, mins=overtime(r.end); total+=mins;
+    lines.push(`${key} | ${weekdays[date.getDay()]} | শুরু ${r.start||"-"} | শেষ ${r.end||"-"} | OT ${duration(mins)} | ${money(mins/60*(Number(rateEl.value)||0))}`);
+  }
+  lines.push(`মোট: ${duration(total)}`,`মোট টাকা: ${money(total/60*(Number(rateEl.value)||0))}`);
+  try{await navigator.clipboard.writeText(lines.join("\n"));alert("হিসাব কপি হয়েছে।");}
+  catch(e){prompt("নিচের হিসাব কপি করো:",lines.join("\n"));}
+});
+document.getElementById("downloadCsv").addEventListener("click",()=>{
+  const [year,month]=monthEl.value.split("-").map(Number), count=new Date(year,month,0).getDate();
+  const rows=[["তারিখ","বার","ডিউটি শুরু","ডিউটি শেষ","ওভারটাইম মিনিট","ওভারটাইম টাকা"]];
+  for(let i=1;i<=count;i++){
+    const d=new Date(year,month-1,i),key=`${year}-${String(month).padStart(2,"0")}-${String(i).padStart(2,"0")}`,r=records[key]||{},mins=overtime(r.end);
+    rows.push([key,weekdays[d.getDay()],r.start||"",r.end||"",mins,(mins/60*(Number(rateEl.value)||0)).toFixed(2)]);
+  }
+  const csv="\uFEFF"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=`overtime-${monthEl.value}.csv`;a.click();URL.revokeObjectURL(url);
+});
+loadMonth();
 </script>
 </body>
 </html>
